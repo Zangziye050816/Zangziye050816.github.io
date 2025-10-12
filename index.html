@@ -2,23 +2,211 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <title>ZANGZIYE's Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZANGZIYE · Gambetto</title>
+  <link rel="icon" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f33c.svg">
   <style>
-    body {
-      font-family: 'Segoe UI', sans-serif;
-      background: #fdf6f9;
-      color: #333;
-      text-align: center;
-      padding-top: 80px;
+    /* 🌈 全局样式与主题色 */
+    :root {
+      --main-color: #ff8bb0;
+      --bg-gradient: linear-gradient(135deg, #ffe6f2, #fff8fb, #f6ecff);
+      --text-color: #444;
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --shadow: 0 8px 20px rgba(255, 150, 200, 0.2);
     }
+
+    body {
+      font-family: "Segoe UI", "PingFang SC", sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-color);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    /* 🌟 星星动画背景层 */
+    .stars {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: transparent;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.3); }
+    }
+
+    header {
+      padding: 70px 20px 40px;
+      position: relative;
+      z-index: 2;
+    }
+
     h1 {
-      color: #ff6fa5;
+      font-size: 2.8rem;
+      color: var(--main-color);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-weight: normal;
+      color: #666;
+      font-size: 1.1rem;
+    }
+
+    .avatar {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 4px solid var(--main-color);
+      box-shadow: var(--shadow);
+      margin-bottom: 15px;
+      transition: transform 0.4s ease;
+    }
+
+    .avatar:hover {
+      transform: scale(1.08) rotate(3deg);
+    }
+
+    section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      padding: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      background: var(--card-bg);
+      box-shadow: var(--shadow);
+      border-radius: 20px;
+      padding: 25px;
+      width: 260px;
+      backdrop-filter: blur(6px);
+      animation: float 5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .card h3 {
+      color: var(--main-color);
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      background: var(--main-color);
+      color: white;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin: 4px;
+      box-shadow: var(--shadow);
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: #777;
+      padding-bottom: 30px;
+      z-index: 2;
+      position: relative;
+    }
+
+    a {
+      color: var(--main-color);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2rem; }
+      section { flex-direction: column; align-items: center; }
+      .card { width: 80%; }
     }
   </style>
 </head>
+
 <body>
-  <h1>👋 欢迎来到我的主页</h1>
-  <p>我是 ZANGZIYE，一个热爱代码与可爱风的学生 ✨</p>
-  <p>邮箱: rubies816@gmail.com</p>
+  <!-- 🌌 星星背景层 -->
+  <div class="stars" id="stars"></div>
+
+  <header>
+    <img src="https://avatars.githubusercontent.com/Zangziye050816" alt="avatar" class="avatar" />
+    <h1>ZANGZIYE</h1>
+    <h2>💻 Gambetto · A student major in Software Engineering</h2>
+  </header>
+
+  <section>
+    <div class="card">
+      <h3>🧠 关于我</h3>
+      <p>热爱技术与美学结合的开发者，坚信代码也能有温度与灵魂。</p>
+    </div>
+
+    <div class="card">
+      <h3>💻 技能栈</h3>
+      <p>
+        <span class="badge">HTML</span>
+        <span class="badge">CSS</span>
+        <span class="badge">JavaScript</span>
+        <span class="badge">Docker</span>
+        <span class="badge">Git</span>
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>🎯 当前目标</h3>
+      <p>发表省级以上论文，持续构建有趣的项目，探索 Web 与自动化的边界。</p>
+    </div>
+
+    <div class="card">
+      <h3>📫 联系我</h3>
+      <p>
+        📧 <a href="mailto:rubies816@gmail.com">rubies816@gmail.com</a><br>
+        🏠 <a href="https://github.com/Zangziye050816" target="_blank">GitHub: Zangziye050816</a>
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 ZANGZIYE · Designed with 💖 & code</p>
+  </footer>
+
+  <!-- ✨ 星星生成脚本 -->
+  <script>
+    const starContainer = document.getElementById('stars');
+    const starCount = 40;
+    for (let i = 0; i < starCount; i++) {
+      const star = document.createElement('div');
+      const size = Math.random() * 3 + 1;
+      star.classList.add('star');
+      star.style.width = `${size}px`;
+      star.style.height = `${size}px`;
+      star.style.top = `${Math.random() * 100}%`;
+      star.style.left = `${Math.random() * 100}%`;
+      star.style.animationDelay = `${Math.random() * 3}s`;
+      starContainer.appendChild(star);
+    }
+  </script>
 </body>
 </html>
