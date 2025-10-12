@@ -1,212 +1,199 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZANGZIYE · Gambetto</title>
-  <link rel="icon" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f33c.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zangziye · Homepage</title>
   <style>
-    /* 🌈 全局样式与主题色 */
-    :root {
-      --main-color: #ff8bb0;
-      --bg-gradient: linear-gradient(135deg, #ffe6f2, #fff8fb, #f6ecff);
-      --text-color: #444;
-      --card-bg: rgba(255, 255, 255, 0.9);
-      --shadow: 0 8px 20px rgba(255, 150, 200, 0.2);
-    }
-
+    /* ======== 全局风格 ======== */
     body {
-      font-family: "Segoe UI", "PingFang SC", sans-serif;
-      background: var(--bg-gradient);
-      color: var(--text-color);
       margin: 0;
-      padding: 0;
-      overflow-x: hidden;
-      text-align: center;
-    }
-
-    /* 🌟 星星动画背景层 */
-    .stars {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: transparent;
-      overflow: hidden;
-      z-index: 0;
-    }
-
-    .star {
-      position: absolute;
-      background: white;
-      border-radius: 50%;
-      opacity: 0.8;
-      animation: twinkle 3s infinite ease-in-out;
-    }
-
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.2; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.3); }
-    }
-
-    header {
-      padding: 70px 20px 40px;
-      position: relative;
-      z-index: 2;
-    }
-
-    h1 {
-      font-size: 2.8rem;
-      color: var(--main-color);
-      margin-bottom: 10px;
-    }
-
-    h2 {
-      font-weight: normal;
-      color: #666;
-      font-size: 1.1rem;
-    }
-
-    .avatar {
-      width: 130px;
-      height: 130px;
-      border-radius: 50%;
-      border: 4px solid var(--main-color);
-      box-shadow: var(--shadow);
-      margin-bottom: 15px;
-      transition: transform 0.4s ease;
-    }
-
-    .avatar:hover {
-      transform: scale(1.08) rotate(3deg);
-    }
-
-    section {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 25px;
-      padding: 20px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .card {
-      background: var(--card-bg);
-      box-shadow: var(--shadow);
-      border-radius: 20px;
-      padding: 25px;
-      width: 260px;
-      backdrop-filter: blur(6px);
-      animation: float 5s ease-in-out infinite;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
-    }
-
-    .card h3 {
-      color: var(--main-color);
-      margin-bottom: 8px;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 6px 12px;
-      background: var(--main-color);
-      color: white;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      margin: 4px;
-      box-shadow: var(--shadow);
-    }
-
-    footer {
-      margin-top: 40px;
-      font-size: 0.9rem;
-      color: #777;
-      padding-bottom: 30px;
-      z-index: 2;
-      position: relative;
+      font-family: "Segoe UI", "Helvetica Neue", "PingFang SC", sans-serif;
+      background-color: #fafafa;
+      color: #333;
+      line-height: 1.6;
     }
 
     a {
-      color: var(--main-color);
+      color: #e47cb6;
       text-decoration: none;
     }
+    a:hover { text-decoration: underline; }
 
-    a:hover {
-      text-decoration: underline;
+    /* ======== 顶部导航栏 ======== */
+    nav {
+      background: #fff;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
 
-    @media (max-width: 600px) {
-      h1 { font-size: 2rem; }
-      section { flex-direction: column; align-items: center; }
-      .card { width: 80%; }
+    .nav-title {
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: #e47cb6;
+    }
+
+    .nav-links a {
+      margin-left: 24px;
+      color: #555;
+      font-weight: 500;
+    }
+    .nav-links a:hover {
+      color: #e47cb6;
+    }
+
+    /* ======== 页面布局 ======== */
+    .container {
+      display: flex;
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+      gap: 40px;
+    }
+
+    /* ======== 左侧信息栏 ======== */
+    .sidebar {
+      flex: 1;
+      max-width: 280px;
+      text-align: center;
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 6px 16px rgba(228, 124, 182, 0.1);
+      position: sticky;
+      top: 100px;
+      height: fit-content;
+    }
+
+    .avatar {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #e47cb6;
+      margin-bottom: 15px;
+    }
+
+    .sidebar h2 {
+      margin: 10px 0 5px;
+      color: #333;
+    }
+
+    .sidebar p {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 15px;
+    }
+
+    .contact {
+      text-align: left;
+      font-size: 0.9rem;
+      margin-top: 20px;
+    }
+
+    .contact p {
+      margin: 6px 0;
+    }
+
+    /* ======== 右侧内容区 ======== */
+    .main {
+      flex: 2.5;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 6px 16px rgba(228, 124, 182, 0.1);
+      padding: 40px;
+    }
+
+    .main h1 {
+      color: #e47cb6;
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .main h3 {
+      margin-top: 24px;
+      color: #444;
+    }
+
+    .main p {
+      color: #555;
+      margin: 10px 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .container { flex-direction: column; }
+      .sidebar { position: relative; top: 0; }
     }
   </style>
 </head>
-
 <body>
-  <!-- 🌌 星星背景层 -->
-  <div class="stars" id="stars"></div>
 
-  <header>
-    <img src="https://avatars.githubusercontent.com/Zangziye050816" alt="avatar" class="avatar" />
-    <h1>ZANGZIYE</h1>
-    <h2>💻 Gambetto · A student major in Software Engineering</h2>
-  </header>
+  <!-- ======== 导航栏 ======== -->
+  <nav>
+    <div class="nav-title">Zangziye's Homepage</div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Education</a>
+      <a href="#">Projects</a>
+      <a href="#">Contact</a>
+    </div>
+  </nav>
 
-  <section>
-    <div class="card">
-      <h3>🧠 关于我</h3>
-      <p>热爱技术与美学结合的开发者，坚信代码也能有温度与灵魂。</p>
+  <!-- ======== 主体内容 ======== -->
+  <div class="container">
+    <!-- 左侧栏 -->
+    <div class="sidebar">
+      <img src="github头像.jpg" alt="Zangziye photo" class="avatar">
+      <h2>Zangziye</h2>
+      <p>Software Engineering Student</p>
+
+      <div class="contact">
+        <p>🏫 NUIST</p>
+        <p>📧 <a href="mailto:rubies0816@gmail.com">rubies0816@gmail.com</a></p>
+        <p>💻 <a href="https://github.com/Zangziye050816" target="_blank">GitHub: Zangziye050816</a></p>
+      </div>
     </div>
 
-    <div class="card">
-      <h3>💻 技能栈</h3>
+    <!-- 右侧主要内容 -->
+    <div class="main">
+      <h1>Hi, I am Zangziye.</h1>
       <p>
-        <span class="badge">HTML</span>
-        <span class="badge">CSS</span>
-        <span class="badge">JavaScript</span>
-        <span class="badge">Docker</span>
-        <span class="badge">Git</span>
+        A student majoring in <b>Software Engineering</b>, interested in <b>Web development</b> and creative technology.
+        I enjoy combining technical design with aesthetic expression, believing that good code can also be beautiful.
+      </p>
+
+      <h3>🎓 Education</h3>
+      <p>
+        <b>Nanjing University of Information Science and Technology (NUIST)</b><br>
+        Undergraduate student in Software Engineering.
+      </p>
+
+      <h3>💻 Interests & Skills</h3>
+      <p>
+        Web Development · Frontend UI Design · Docker · Git · Automation Tools
+      </p>
+
+      <h3>📫 Contact</h3>
+      <p>
+        Feel free to reach me by <a href="mailto:rubies0816@gmail.com">email</a> or visit my
+        <a href="https://github.com/Zangziye050816" target="_blank">GitHub</a> for more.
       </p>
     </div>
+  </div>
 
-    <div class="card">
-      <h3>🎯 当前目标</h3>
-      <p>发表省级以上论文，持续构建有趣的项目，探索 Web 与自动化的边界。</p>
-    </div>
-
-    <div class="card">
-      <h3>📫 联系我</h3>
-      <p>
-        📧 <a href="mailto:rubies816@gmail.com">rubies816@gmail.com</a><br>
-        🏠 <a href="https://github.com/Zangziye050816" target="_blank">GitHub: Zangziye050816</a>
-      </p>
-    </div>
-  </section>
-
-  <footer>
-    <p>© 2025 ZANGZIYE</p>
-  </footer>
-
-  <!-- ✨ 星星生成脚本 -->
-  <script>
-    const starContainer = document.getElementById('stars');
-    const starCount = 40;
-    for (let i = 0; i < starCount; i++) {
-      const star = document.createElement('div');
-      const size = Math.random() * 3 + 1;
-      star.classList.add('star');
-      star.style.width = `${size}px`;
-      star.style.height = `${size}px`;
-      star.style.top = `${Math.random() * 100}%`;
-      star.style.left = `${Math.random() * 100}%`;
-      star.style.animationDelay = `${Math.random() * 3}s`;
-      starContainer.appendChild(star);
-    }
-  </script>
+  <footer>© 2025 Zangziye · Designed with 💖</footer>
 </body>
 </html>
